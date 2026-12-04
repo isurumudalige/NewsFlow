@@ -1,0 +1,47 @@
+﻿@model IEnumerable<NewsFlow.Models.Article>
+
+@{
+    ViewData["Title"] = "Rejected Articles";
+    var writers = (Dictionary<string, (string? Email, string? FullName)>)ViewBag.Writers;
+    var categories = (Dictionary<int, string>)ViewBag.Categories;
+}
+
+<h2 class="mt-3">Rejected Articles</h2>
+
+@if (!Model.Any())
+{
+    <p>No rejected articles.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+
+                <th>Id</th>
+                <th>Headline</th>
+                <th>Writer</th>
+                <th>Category</th>
+                <th>Date Rejected</th>
+                <th>Reason</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var article in Model)
+            {
+                <tr>
+                    <td>@article.Id</td>
+                    <td>@article.Headline</td>
+                    <td>@writers[article.WriterId].FullName</td>
+                    <td>@categories[article.CategoryId]</td>
+                    <td>@article.DateStamp.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@article.RejectedReason</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-controller="Editor" asp-action="Index" class="btn btn-secondary mt-3">
+    Back to Editor Panel
+</a>

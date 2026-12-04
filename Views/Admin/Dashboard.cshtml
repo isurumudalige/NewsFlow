@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h2>Admin Dashboard</h2>
+
+<div class="list-group">
+
+    
+
+    <a asp-controller="Admin" asp-action="Users" class="list-group-item list-group-item-action">
+        Manage Users
+    </a>
+
+    <a asp-controller="Admin" asp-action="SubscriptionStatistics" class="list-group-item list-group-item-action">
+        Subscription Statistics
+    </a>
+    
+    <a asp-controller="Admin" asp-action="Categories" class="list-group-item list-group-item-action">
+        Manage Categories
+    </a>
+    <a asp-controller="Admin" asp-action="SubscriptionTypes" class="list-group-item list-group-item-action">
+        Manage Subscriptions
+    </a>
+    <a asp-controller="Admin" asp-action="ContactUsMessages" class="list-group-item list-group-item-action">
+       ContactUs Messages 
+    </a>
+
+</div>

@@ -1,0 +1,44 @@
+﻿@model IEnumerable<NewsFlow.Models.SubscriptionType>
+
+<h2>Subscription Types</h2>
+
+<a asp-action="CreateSubscriptionType"
+   class="btn btn-success mb-3">
+    Add Subscription Type
+</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TypeName</td>
+                <td>@item.Description</td>
+                <td>@item.Price SEK</td>
+
+                <td>
+                    <a asp-action="EditSubscriptionType"
+                       asp-route-id="@item.Id"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-action="DeleteSubscriptionType"
+                       asp-route-id="@item.Id"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,18 @@
+﻿@model FrontPageViewModel
+
+<div class="container my-4">
+    <h4 class="fw-bold mb-3">EDITOR'S CHOICE</h4>
+    <div class="row">
+        @foreach (var item in Model.EditorsChoiceNews)
+        {
+            <div class="col-md-3 mb-3">
+                <img src="@item.ImageUrl" style="height:120px;object-fit:cover;width:100%;" class="rounded mb-2" alt="@item.Headline" />
+                <a asp-controller="Article" asp-action="Details" asp-route-slug="@item.Slug" asp-route-id="@item.Id" class="fw-bold text-dark text-decoration-none">
+                    @item.Headline
+                </a> <span class="ticker-separator">•</span>
+                }
+                
+            </div>
+        }
+    </div>
+</div>

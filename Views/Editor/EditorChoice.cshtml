@@ -1,0 +1,46 @@
+﻿@model NewsFlow.Models.ViewModels.EditorChoiceViewModel
+
+
+<h4 class="mt-3">Editor’s Choice Latest 5</h4>
+<div class="row">
+    @foreach (var article in Model.TopFive)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <img src="@article.ImageUrl" class="card-img-top" />
+                <div class="card-body">
+                    <h5>@article.Headline</h5>
+                    <p class="card-text">@article.ContentSummary</p>
+                    <p>@article.DateStamp.ToString("yyyy-MM-dd")</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<hr />
+
+<h4 class="mt-3">Older Editor’s Choice Articles</h4>
+<div class="row">
+    @foreach (var article in Model.Older)
+    {
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <img src="@article.ImageUrl" class="card-img-top" />
+                <div class="card-body">
+                    <h6>@article.Headline</h6>
+                    <p class="card-text">@article.ContentSummary</p>
+                    <p>@article.DateStamp.ToString("yyyy-MM-dd")</p>
+                    <a asp-action="Review" asp-route-id="@article.Id" class="btn btn-primary btn-sm">
+                        Edit
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<a asp-controller="Editor" asp-action="Index" class="btn btn-secondary mt-3">
+    Back to Editor Panel
+</a>
+

@@ -1,0 +1,112 @@
+﻿@model NewsFlow.Models.ViewModels.SubscriptionStatisticsVM
+
+<h2 class="mb-4">Subscription Statistics</h2>
+
+<div class="row">
+
+    <div class="col">
+        <div class="card stats-card text-white bg-primary mb-3">
+            <div class="card-body text-center">
+                <h5>Total Users</h5>
+                <h2>@Model.TotalUsers</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card stats-card text-white bg-success mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">Active Subs</h5>
+                <h2>@Model.TotalSubscriptions</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card stats-card text-white bg-warning mb-3">
+            <div class="card-body text-center">
+                <h5>Premium</h5>
+                <h2>@Model.PremiumSubscribers</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card stats-card text-white bg-secondary mb-3">
+            <div class="card-body text-center">
+                <h5>Basic</h5>
+                <h2>@Model.BasicSubscribers</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card stats-card text-white bg-danger mb-3">
+            <div class="card-body text-center">
+                <h5>Newsletter</h5>
+                <h2>@Model.NewsletterSubscribers</h2>
+            </div>
+        </div>
+    </div>
+   
+
+</div>
+
+
+<div class="card mt-4">
+    <div class="card-body">
+        <h4 class="mb-3">Subscription Distribution</h4>
+
+        <div style="max-width:500px;">
+            <canvas id="subscriptionChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const ctx = document.getElementById('subscriptionChart');
+
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Basic Monthly', 'Premium Monthly'],
+            datasets: [{
+                data: [
+                        @Model.BasicSubscribers,
+                    @Model.PremiumSubscribers
+                ],
+                backgroundColor: [
+                    '#6c757d',
+                    '#ffc107'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+</script>
+<style>
+    .stats-card {
+        min-height: 120px;
+    }
+
+        .stats-card .card-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .stats-card h5 {
+            white-space: nowrap;
+            font-size: 1rem;
+        }
+</style>

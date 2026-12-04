@@ -1,0 +1,80 @@
+﻿@* @model FrontPageViewModel
+
+
+@{
+    // Declare the main article BEFORE any HTML
+    var main = Model.FeaturedNews?.FirstOrDefault();
+}
+@Html.AntiForgeryToken()   
+<div class="container my-4">
+    <h3 class="fw-bold mb-3 text-danger">FEATURED NEWS</h3>
+
+    @if (main != null)
+    {
+        <div class="row">
+
+            <!-- Main Featured Article -->
+            <div class="col-lg-8 mb-4">
+                <div class="card shadow-sm h-100">
+                    <img src="@main.ImageUrl" class="card-img-top" alt="@main.Headline" />
+
+                    <div class="card-body">
+                        <span class="badge bg-danger">@main.Category?.Name</span>
+
+                        <h3 class="mt-2">@main.Headline</h3>
+
+                        <p class="text-muted small">
+                            @main.DateStamp.ToString("dd MMM yyyy")
+                        </p>
+
+                        <p>@main.ContentSummary</p>
+
+                        <a asp-controller="Article"
+                           asp-action="Details"
+                           asp-route-slug="@main.Slug"
+                           asp-route-id="@main.Id"
+                           class="btn btn-outline-danger btn-sm">
+                            Read More
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side Featured Articles -->
+            <div class="col-lg-4">
+                @foreach (var item in Model.FeaturedNews.Skip(1))
+                {
+                    <div class="mb-4 p-2 border-bottom">
+                        <span class="badge bg-danger">@item.Category?.Name</span>
+
+                        <h6 class="mt-2">@item.Headline</h6>
+
+                        <p class="text-muted small">
+                            @item.DateStamp.ToString("dd MMM yyyy")
+                        </p>
+                        
+
+                        <a asp-controller="Article"
+                           asp-action="Details"
+                           asp-route-slug="@item.Slug"
+                           class="text-danger small">
+                            Read More →
+                        </a>
+                        <div class="d-flex align-items-center gap-3 mt-2">
+                        <button class="btn btn-outline-primary like-btn" data-id="@item.Id">
+                            👍 Like (<span class="like-count">@item.Likes</span>)
+                        </button>
+                        <span class="text-muted">👁 <span class="view-count">@item.Views</span> views</span>
+                    </div>
+                    </div>
+                }
+            </div>
+
+        </div>
+    }
+    else
+    {
+        <p>No featured news available.</p>
+    }
+</div>
+ *@

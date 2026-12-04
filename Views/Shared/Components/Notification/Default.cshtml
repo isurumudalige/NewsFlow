@@ -1,0 +1,105 @@
+﻿@model List<NewsFlow.Models.Notification>
+
+<div class="dropdown">
+
+    <button class="btn btn-sm btn-light position-relative"
+            data-bs-toggle="dropdown">
+
+        <i class="bi bi-bell-fill"></i>
+
+        @{
+            var unread = Model.Count(n => !n.IsRead);
+        }
+
+        @if (unread > 0)
+        {
+            <span class="position-absolute badge rounded-pill bg-warning text-dark"
+                  style="top:-4px; right:-4px; font-size:0.65rem;">
+                @unread
+            </span>
+        }
+
+    </button>
+
+    <ul class="dropdown-menu dropdown-menu-end shadow"
+        style="width:500px;">
+
+        @if (!Model.Any())
+        {
+            <li>
+                <span class="dropdown-item-text">
+                    No notifications
+                </span>
+            </li>
+        }
+        else
+        {
+            @foreach (var notification in Model)
+            {
+                <li>
+
+                    @if (notification.Type == "ReviewRequest")
+                    {
+                        <a class="dropdown-item text-wrap"
+                           asp-controller="Editor"
+                           asp-action="OpenNotification"
+                           asp-route-id="@notification.Id">
+
+                            @if (!notification.IsRead)
+                            {
+                                <span class="badge bg-light text-dark border">
+                                    New
+                                </span>
+                            }
+
+                            <span class="badge bg-warning text-dark">
+                                Review
+                            </span>
+
+                            <br />
+
+                            @notification.Message
+
+                        </a>
+                    }
+                    else
+                    {
+                        <a class="dropdown-item text-wrap"
+                           asp-controller="Writer"
+                           asp-action="OpenNotification"
+                           asp-route-id="@notification.Id">
+
+                            @if (!notification.IsRead)
+                            {
+                                <span class="badge bg-primary">
+                                    New
+                                </span>
+                            }
+
+                            @if (notification.Type == "Approved")
+                            {
+                                <span class="badge bg-success">
+                                    Approved
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">
+                                    Rejected
+                                </span>
+                            }
+
+                            <br />
+
+                            @notification.Message
+
+                        </a>
+                    }
+
+                </li>
+            }
+        }
+
+    </ul>
+
+</div>

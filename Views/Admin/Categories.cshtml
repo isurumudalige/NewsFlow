@@ -1,0 +1,60 @@
+﻿@model IEnumerable<NewsFlow.Models.Category>
+
+@{
+    ViewData["Title"] = "Manage Categories";
+}
+
+<h2>Category Management</h2>
+
+<p>
+    <a asp-action="CreateCategory"
+       class="btn btn-success">
+        Add Category
+    </a>
+</p>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Category Name</th>
+            <th width="250">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var category in Model)
+        {
+            <tr>
+                <td>@category.Id</td>
+                <td>@category.Name</td>
+
+                <td>
+                    <a asp-action="EditCategory"
+                       asp-route-id="@category.Id"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+                    <a asp-action="DeleteCategory"
+                       asp-route-id="@category.Id"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

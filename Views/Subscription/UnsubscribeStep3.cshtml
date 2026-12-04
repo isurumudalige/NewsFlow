@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Exit Interview";
+}
+
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+
+            <div class="card newsflow-escape-card shadow-lg border-0">
+
+                <div class="card-body p-4">
+
+                    <!-- PAGE CONTENT HERE -->
+                    <div class="alert alert-secondary text-center">
+                        Step 3 of 7
+                    </div>
+                    <h2>📝 Exit Interview</h2>
+
+                    <p>
+                        Help us understand.
+                    </p>
+
+                    <select class="form-select">
+
+                        <option>
+                            Too many emails
+                        </option>
+
+                        <option>
+                            Content not relevant
+                        </option>
+
+                        <option>
+                            Found another news site
+                        </option>
+
+                        <option>
+                            My cat made this decision
+                        </option>
+
+                    </select>
+
+                    <a asp-action="UnsubscribeStep4"
+                       class="btn btn-danger mt-4">
+                        Continue
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,73 @@
+﻿@model AssignRoleViewModel
+
+<h2>Manage Roles</h2>
+
+<form asp-action="AssignRole" method="post">
+
+    <input type="hidden"
+           name="userId"
+           value="@Model.UserId" />
+
+    <div class="mb-3">
+        <label class="form-label">User</label>
+
+        <input class="form-control"
+               value="@Model.Email"
+               readonly />
+    </div>
+
+    <div class="mb-4">
+        <h5>Current Roles</h5>
+
+        @if (Model.CurrentRoles.Any())
+        {
+            @foreach (var role in Model.CurrentRoles)
+            {
+                <div class="mb-2">
+
+                    <span class="badge bg-primary me-2">
+                        @role
+                    </span>
+
+                    <small>
+                        <a asp-action="RemoveRole"
+                           asp-route-userId="@Model.UserId"
+                           asp-route-roleName="@role"
+                           class="text-danger"
+                           onclick="return confirm('Remove @role from @Model.Email?');">
+                            Remove
+                        </a>
+                    </small>
+
+                </div>
+            }
+        }
+        else
+        {
+            <p class="text-muted">
+                No roles assigned.
+            </p>
+        }
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Add Role</label>
+
+        <select name="roleName" class="form-control">
+
+            @foreach (var role in Model.Roles)
+            {
+                <option value="@role.Name">
+                    @role.Name
+                </option>
+            }
+
+        </select>
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Assign Role
+    </button>
+
+</form>

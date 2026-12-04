@@ -1,0 +1,26 @@
+﻿@model IEnumerable<NewsFlow.Models.Article>
+@{
+    ViewData["Title"] = "Archive";
+}
+
+<div class="container my-4">
+    <h2>Archived articles</h2>
+
+    @if (!Model.Any())
+    {
+        <p class="text-muted">There are no archived articles yet.</p>
+    }
+    else
+    {
+        @foreach (var a in Model)
+        {
+            <div class="mb-4">
+                <h5 class="mb-1">
+                    <a href="/article/@Uri.EscapeDataString(a.Slug)?id=@a.Id">@a.Headline</a>
+                </h5>
+                <small class="text-muted">@a.DateStamp.ToString("dd MMMM yyyy")</small>
+                <p class="mb-0">@a.ContentSummary</p>
+            </div>
+        }
+    }
+</div>

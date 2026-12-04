@@ -1,0 +1,152 @@
+﻿
+
+@{
+    ViewData["Title"] = "Psychological Evaluation";
+}
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+
+            <div class="card newsflow-escape-card shadow-lg border-0">
+
+                <div class="card-body p-4">
+
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            @TempData["Error"]
+                        </div>
+                    }
+
+                    <div class="alert alert-secondary text-center">
+                        Step 7 of 23
+                    </div>
+
+                    <h1 class="text-center mb-4">
+                        🧠 Final Psychological Evaluation
+                    </h1>
+
+                    <p class="text-center">
+                        After extensive review, the NewsFlow Institute of
+                        Newsletter Psychology has determined that one final
+                        evaluation is required.
+                    </p>
+
+                    <hr />
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Question 1:
+                            What is the healthiest response to receiving a NewsFlow newsletter?
+                        </label>
+
+                        <select class="form-select">
+
+                            <option>
+                                Read the newsletter
+                            </option>
+
+                            <option>
+                                Ignore the newsletter
+                            </option>
+
+                            <option>
+                                Frame the newsletter and hang it on the wall
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Question 2:
+                            How many times should a subscriber think before unsubscribing?
+                        </label>
+
+                        <select class="form-select">
+
+                            <option>
+                                Once
+                            </option>
+
+                            <option>
+                                Twice
+                            </option>
+
+                            <option>
+                                At least 47 times
+                            </option>
+
+                        </select>
+
+                    </div>
+                    <div class="mb-4">
+
+                        <label class="form-label mt-3">
+                            Question 3:
+                            Who will be affected by your departure?
+                        </label>
+
+                        <select class="form-select">
+
+                            <option>
+                                Nobody
+                            </option>
+
+                            <option>
+                                A few newsletters
+                            </option>
+
+                            <option>
+                                The entire NewsFlow editorial team
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <form asp-action="CompleteUnsubscribe"
+                          method="post">
+
+                        <label class="form-label">
+                            Final verification:
+                        </label>
+
+                        <div class="alert alert-warning text-center">
+
+                            Type exactly:
+
+                            <hr />
+
+                            <strong>
+                                I survived NewsFlow
+                            </strong>
+
+                        </div>
+
+                        <input name="answer"
+                               class="form-control mb-3"
+                               autocomplete="off" />
+
+                        <button type="submit"
+                                class="btn btn-danger btn-lg w-100">
+                            Complete Unsubscribe
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

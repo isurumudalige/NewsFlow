@@ -1,0 +1,127 @@
+﻿@{
+    ViewData["Title"] = "News Finder";
+}
+
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h4 class="display-5 fw-bold">News Finder</h4>
+        <p class="lead text-muted">
+            Discover news using natural language.
+        </p>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form asp-controller="NewsFinder" asp-action="Search" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        What news are you looking for?
+                    </label>
+
+                    <input id="searchBox"
+                           type="text"
+                           name="query"
+                           class="form-control form-control-lg"
+                           required />
+
+                    
+
+                </div>
+
+                <button type="button" id="voiceBtn" class="btn btn-danger">
+                        🎤
+                    </button>
+
+                <button type="submit"
+                        class="btn btn-primary btn-lg">
+                    Search News
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+    @if (ViewBag.TopSearches != null)
+    {
+        <div class="mt-5">
+
+            <h3>🔥 Trending Searches in last 30 days</h3>
+
+            <ul class="list-group">
+
+                @foreach (var item in ViewBag.TopSearches)
+                {
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>@item.Query</span>
+                        <span class="badge bg-primary">
+                            @item.SearchCount
+                        </span>
+                    </li>
+                }
+
+            </ul>
+
+        </div>
+    }
+
+</div>
+
+
+
+@section Scripts
+{
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const voiceBtn = document.getElementById("voiceBtn");
+
+            if (!voiceBtn) {
+                alert("voiceBtn not found");
+                return;
+            }
+
+            voiceBtn.addEventListener("click", function () {
+
+                const SpeechRecognition =
+                    window.SpeechRecognition ||
+                    window.webkitSpeechRecognition;
+
+                if (!SpeechRecognition) {
+                    alert("Speech recognition not supported");
+                    return;
+                }
+
+                const recognition = new SpeechRecognition();
+
+                recognition.lang = "en-US";
+                recognition.interimResults = false;
+                recognition.maxAlternatives = 1;
+
+                recognition.start();
+
+                recognition.onresult = function (event) {
+
+                    const searchBox =
+                        document.getElementById("searchBox");
+
+                    if (!searchBox)
+                        return;
+
+                    searchBox.value =
+                        event.results[0][0].transcript;
+                };
+
+                recognition.onerror = function (event) {
+                    alert("Voice error: " + event.error);
+                };
+
+            });
+
+        });
+    </script>
+}

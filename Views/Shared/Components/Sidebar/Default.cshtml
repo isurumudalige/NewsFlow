@@ -1,0 +1,92 @@
+﻿<div class="sidebar">
+    
+    @{
+        var selectedCity = Context.Request.Query["city"].ToString();
+        if (string.IsNullOrWhiteSpace(selectedCity))
+        {
+            selectedCity = "linköping"; // default city
+        }
+    }
+
+    <div class="sidebar">
+
+        <div class="border rounded p-2 mt-3 mb-3 text-center" style="background-color:#E1F5EE; border-color:#0F6E56 !important; ">
+            @await Component.InvokeAsync("WeatherSidebar", new { city = selectedCity })
+            <!-- City entor -->
+            <form method="get" class="mb-3">
+
+
+                    <input type="text" name="city" class="form-control"
+                           placeholder="Enter any city..."
+                           value="@selectedCity" />
+               
+                    <button id="weatherBtn" type="submit" class="btn mt-1  ">
+                        @Html.Raw("Weather any where?<br />Enter your city")
+                    </button>
+                    
+
+
+            </form>
+        </div>
+
+        <div class="border rounded p-4 mb-3 text-center" style="background-color:#E1F5EE; border-color:#0F6E56 !important; padding-top:2rem !important; padding-bottom:2rem !important;">
+            <div class="d-flex align-items-center justify-content-center gap-2 mb-3">
+                <i class="bi bi-lightning-charge-fill" style="color:#085041;"></i>
+                <a asp-controller="SpotPrice" asp-action="Index" class="fw-bold text-decoration-none" style="color:#04342C;">
+                   Electricity 
+                </a>
+            </div>
+
+            <p class="small fw-bold mb-2" style="color:#0F6E56;">Select your zone to see today’s price.</p>
+
+            <form method="get" class="mb-4">
+                <select name="zone" onchange="this.form.submit()" class="form-select form-select-sm mx-auto" style="max-width:140px;">
+                    <option value="SE1" selected="@(ViewBag.SelectedZone == "SE1")">SE1</option>
+                    <option value="SE2" selected="@(ViewBag.SelectedZone == "SE2")">SE2</option>
+                    <option value="SE3" selected="@(ViewBag.SelectedZone == "SE3")">SE3</option>
+                    <option value="SE4" selected="@(ViewBag.SelectedZone == "SE4")">SE4</option>
+                </select>
+            </form>
+
+            <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3"
+                 style="width:72px; height:60px; background-color:#9FE1CB;">
+                <span class="fw-bold" style="font-size:20px; color:#04342C;">@ViewBag.SelectedZone</span>
+            </div>
+
+            <p class="mb-4" style="font-size:24px; font-weight:500; color:#085041;">
+                @ViewBag.CurrentSpotPrice SEK/kWh
+            </p>
+
+            <a asp-controller="SpotPrice" asp-action="Index" class="small text-decoration-underline" style="color:#085041;">
+                View all prices <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+
+
+       
+        
+
+
+
+    </div>
+
+
+
+</div>
+
+
+@section Scripts
+{
+    <script>
+        const weatherBtn = document.getElementById("weatherBtn");
+
+        weatherBtn.addEventListener("mouseover", function () {
+            weatherBtn.innerText = "Weather anywhere";
+        });
+
+        weatherBtn.addEventListener("mouseout", function () {
+            weatherBtn.innerText = "Enter your city";
+        });
+    </script>
+}

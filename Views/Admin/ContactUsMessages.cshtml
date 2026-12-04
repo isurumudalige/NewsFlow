@@ -1,0 +1,76 @@
+﻿@model IEnumerable<NewsFlow.Models.ContactUs>
+
+@{
+    ViewData["Title"] = "Contact Messages";
+}
+
+<div class="container py-4">
+    <h2 class="mb-4">ContactUs Messages</h2>
+
+    @if (!Model.Any())
+    {
+        <p class="text-muted">No messages yet.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Title</th>
+                        <th>Status</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var m in Model)
+                    {
+                        <tr>
+                            <td>@m.CreatedAt.ToLocalTime().ToString("g")</td>
+                            <td>@m.Name</td>
+                            <td>@m.Email</td>
+                            <td>@m.Title</td>
+                            <td><span class="badge bg-secondary">@m.Status</span></td>
+                            <td>@(m.Category ?? "-")</td>
+                            <td>
+                                @if (m.Priority == "Urgent")
+                                {
+                                    <span class="badge bg-danger">Urgent</span>
+                                }
+                                else if (m.Priority == "Can wait")
+                                {
+                                    <span class="badge bg-secondary">Can wait</span>
+                                }
+                                else if (m.Priority == "Normal")
+                                {
+                                    <span class="badge bg-info text-dark">Normal</span>
+                                }
+                                else
+                                {
+                                    <span>-</span>
+                                }
+                            </td>
+                            <td>
+    @if (m.Status == "New")
+    {
+        <form asp-controller="Admin" asp-action="TriageContactUs" method="post" class="d-inline">
+            <input type="hidden" name="id" value="@m.Id" />
+            <button type="submit" class="btn btn-sm btn-primary">Triage</button>
+        </form>
+    }
+     <a asp-controller="Admin" asp-action="ContactUsDetails" asp-route-id="@m.Id"
+   class="btn btn-sm btn-outline-secondary">View</a>
+     </td>
+    
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

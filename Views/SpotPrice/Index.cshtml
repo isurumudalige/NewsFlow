@@ -1,0 +1,58 @@
+﻿@model NewsFlow.Models.SpotPrice
+@{
+    var selectedZone = ViewBag.SelectedZone as string ?? "SE3";
+    var entries = selectedZone switch
+    {
+        "SE1" => Model?.SE1,
+        "SE2" => Model?.SE2,
+        "SE3" => Model?.SE3,
+        "SE4" => Model?.SE4,
+        _ => null
+    };
+}
+
+<h2>Electricity Spot Prices</h2>
+
+<form method="get" asp-action="Index" class="mb-3">
+    <label for="zone">Select Zone:</label>
+    <select name="zone" id="zone" onchange="this.form.submit()">
+        <option value="SE1" selected="@(selectedZone == "SE1")">SE1</option>
+        <option value="SE2" selected="@(selectedZone == "SE2")">SE2</option>
+        <option value="SE3" selected="@(selectedZone == "SE3")">SE3</option>
+        <option value="SE4" selected="@(selectedZone == "SE4")">SE4</option>
+    </select>
+    
+    @if (!string.IsNullOrWhiteSpace(Model?.Date))
+    {
+        <span class="ms-5 text-bold">Date: @Model.Date</span>
+    }
+</form>
+
+@if (entries == null || !entries.Any())
+{
+    <p>No price data available for @selectedZone.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Hour</th>
+                <th>Price (Sek/kWh)</th>
+                <th>Price (EUR/kWh)</th>
+                <th>Category</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var entry in entries.OrderBy(e => e.hour))
+            {
+                <tr>
+                    <td>@entry.hour:00</td>
+                    <td>@((entry.price_sek/100).ToString("F2"))</td>
+                    <td>@((entry.price_eur/100).ToString("F2"))</td>
+                    <td>@entry.kmeans</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

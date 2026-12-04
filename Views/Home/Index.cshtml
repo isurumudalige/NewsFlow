@@ -1,0 +1,69 @@
+﻿@model FrontPageViewModel
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+    <div id="breaking-news-container"></div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <partial name="_LatestHeadlines" model="Model" />
+        </div>
+
+        <div class="col-md-6">
+            <partial name="_MostPopular" model="Model" />
+        </div>
+    </div>
+
+    
+@* @await Component.InvokeAsync("EditorsChoice")
+ *@
+   
+    
+@section Scripts
+{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+
+    <script>
+
+        const connection = new signalR.HubConnectionBuilder()
+                .withUrl("/newshub")
+                .build();
+
+
+    connection.on("ArticlePublished", function (id, headline) {
+
+        const container =
+            document.getElementById("breaking-news-container");
+
+        if (!container) return;
+
+        container.innerHTML = `
+            <div class="breaking-news">
+
+                <span class="live-dot"></span>
+
+                BREAKING NEWS:
+
+                <a href="/Article/Details/${id}">
+                    ${headline}
+                </a>
+
+            </div>
+        `;
+    });
+
+
+
+
+        connection.start()
+            .then(() => {
+                console.log("SignalR Connected");
+            })
+            .catch(err => {
+                console.error(err);
+            });
+
+    </script>
+}

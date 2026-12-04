@@ -1,0 +1,109 @@
+﻿@model FrontPageViewModel
+
+<div class="container my-4">
+    <h3 class="fw-bold mb-3 text-success">SPORTS & HEALTH</h3>
+
+    <div class="row">
+
+        <!-- SPORTS -->
+        <div class="col-lg-6 mb-4">
+            <h4 class="fw-bold text-success">Sports</h4>
+
+            @if (Model.SportsNews != null && Model.SportsNews.Any())
+            {
+                @foreach (var item in Model.SportsNews)
+                {
+                    <div class="card mb-3 shadow-sm">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="@item.ImageUrl" class="img-fluid rounded-start" alt="@item.Headline" />
+                            </div>
+
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <span class="badge bg-success">@item.Category?.Name</span>
+
+                                    <h6 class="mt-2">@item.Headline</h6>
+
+                                    <p class="text-muted small">
+                                        @item.DateStamp.ToString("dd MMM yyyy")
+                                    </p>
+
+                                    <a asp-controller="Article"
+                                       asp-action="Details"
+                                       asp-route-slug="@item.Slug"
+                                       asp-route-id="@item.Id"
+                                       class="text-success small">
+                                        Read More →
+                                    </a>
+                                    <div class="d-flex align-items-center gap-3 mt-2">
+                                        <button class="btn btn-sm btn-outline-success like-btn" data-id="@item.Id">
+                                            👍 <span class="like-count">@item.Likes</span>
+                                        </button>
+                                        <span class="text-muted small">👁 <span class="view-count">@item.Views</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p>No sports news available.</p>
+            }
+        </div>
+
+        <!-- HEALTH -->
+        <div class="col-lg-6 mb-4">
+            <h4 class="fw-bold text-primary">Health</h4>
+
+            @if (Model.HealthNews != null && Model.HealthNews.Any())
+            {
+                @foreach (var item in Model.HealthNews)
+                {
+                    <div class="card mb-3 shadow-sm">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="@item.ImageUrl" class="img-fluid rounded-start" alt="@item.Headline" />
+                            </div>
+
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <span class="badge bg-primary">@item.Category?.Name</span>
+
+                                    <h6 class="mt-2">@item.Headline</h6>
+
+                                    <p class="text-muted small">
+                                        @item.DateStamp.ToString("dd MMM yyyy")
+                                    </p>
+
+                                    <a asp-controller="Article"
+                                       asp-action="Details"
+                                       asp-route-slug="@item.Slug"
+                                       asp-route-id="@item.Id"
+                                       class="text-primary small">
+                                        Read More →
+                                    </a>
+                                    <div class="d-flex align-items-center gap-3 mt-2">
+                                        <button class="btn btn-sm btn-outline-success like-btn" data-id="@item.Id">
+                                            👍 <span class="like-count">@item.Likes</span>
+                                        </button>
+                                        <span class="text-muted small">👁 <span class="view-count">@item.Views</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p>No health news available.</p>
+            }
+        </div>
+
+    </div>
+</div>
+
+

@@ -1,0 +1,131 @@
+﻿@using NewsFlow.Models.ViewModels
+@model NewsletterPreferencesViewModel
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning text-dark">
+            <h3 class="mb-0">
+                <i class="bi bi-envelope-heart"></i>
+                Personalized Newsletter
+            </h3>
+        </div>
+
+        <div class="card-body">
+
+            <p class="text-muted">
+                Select the categories you'd like included in your personalized newsletter.
+            </p>
+
+            <form asp-action="SavePreferences" method="post">
+
+                <div class="row">
+
+                    @foreach (var category in Model.Categories)
+                    {
+                        <div class="col-md-4 mb-3">
+
+                            <div class="form-check border rounded p-3">
+
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       id="cat_@category.Id"
+                                       name="categoryIds"
+                                       value="@category.Id"
+                                @(Model.SelectedCategoryIds.Contains(category.Id) ? "checked" : "") />
+                                
+
+                                <label class="form-check-label fw-bold"
+                                       for="cat_@category.Id">
+
+                                    @category.Name
+
+                                </label>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+                
+                <div class="form-check mb-3">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           id="newsletterConsent"
+                           required />
+
+                    <label class="form-check-label"
+                           for="newsletterConsent">
+                        I agree to receive a personalized weekly newsletter by email.
+                    </label>
+                </div>
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    Subscribe to Newsletter
+
+                </button>
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Back to Home
+                </a>
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success mt-3">
+                        ✅ Your newsletter preferences have been saved successfully.
+                        You will receive a personalized newsletter every Monday at 10:00.
+                    </div>
+                }
+
+            </form>
+            
+            @if (Model.PreviewArticles.Any())
+            {
+                <hr />
+
+                <h4 class="text-warning">
+                    <i class="bi bi-stars"></i>
+                    Your Personalized Newsletter Preview
+                </h4>
+
+                <p class="text-muted">
+                    Based on your selected interests, these articles will be prioritized in your newsletter.
+                </p>
+
+                <div class="list-group">
+
+                    @foreach (var article in Model.PreviewArticles)
+                    {
+                        <a asp-controller="Article"
+                           asp-action="Details"
+                           asp-route-id="@article.Id"
+                           asp-route-slug="@article.Slug"
+                           class="list-group-item list-group-item-action">
+
+                            <span class="badge bg-primary mb-2">
+                                @article.Category.Name
+                            </span>
+
+                            <br />
+
+                            <strong>@article.Headline</strong>
+
+                            <br />
+
+                            <small class="text-muted">
+                                @article.DateStamp.ToString("dd MMM yyyy")
+                            </small>
+
+                        </a>
+                    }
+
+                </div>
+            }
+        </div>
+
+    </div>
+
+</div>

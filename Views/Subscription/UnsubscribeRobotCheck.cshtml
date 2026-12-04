@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Human Verification";
+}
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+
+            <div class="card newsflow-escape-card shadow-lg border-0">
+
+                <div class="card-body p-4">
+
+                    <div class="alert alert-secondary text-center">
+                        Step 8 of 98
+                    </div>
+
+                    <h1 class="text-center">
+                        🤖 Human Verification
+                    </h1>
+
+                    <p class="text-center">
+                        Please prove that you are not a robot.
+                    </p>
+
+                    <div class="form-check mb-3">
+
+                        <input class="form-check-input"
+                               type="checkbox"
+                               id="robot">
+
+                        <label class="form-check-label"
+                               for="robot">
+
+                            I am not a robot
+
+                        </label>
+
+                    </div>
+
+                    <div class="alert alert-warning">
+
+                        Additional verification required:
+                        our systems indicate suspicious levels
+                        of unsubscribing determination.
+
+                    </div>
+
+                    <a asp-action="UnsubscribeSuccess"
+                       class="btn btn-danger btn-lg w-100">
+                        Continue
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

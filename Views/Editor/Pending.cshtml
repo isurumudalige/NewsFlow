@@ -1,0 +1,47 @@
+﻿@model IEnumerable<NewsFlow.Models.ViewModels.PendingArticleVM>
+
+@{
+    ViewData["Title"] = "Editor Dashboard - Pending Articles";
+}
+
+<h4 class="mt-3">Pending Articles for Review</h4>
+
+@if (!Model.Any())
+{
+    <p>No articles are waiting for review.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Headline</th>
+                <th>Writer</th>
+                <th>Category</th>
+                <th>Date Submitted</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var article in Model)
+            {
+                <tr>
+                    <td>@article.Headline</td>
+                    <td>@article.WriterName</td>
+                    <td>@article.CategoryName</td>
+                    <td>@article.DateStamp.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>
+                        <a asp-action="Review" asp-route-id="@article.Id" class="btn btn-primary btn-sm">
+                            Review
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+
+<a asp-controller="Editor" asp-action="Index" class="btn btn-secondary mt-3">
+    Back to Editor Panel
+</a>

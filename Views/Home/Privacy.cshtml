@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
+}
+<h1>@ViewData["Title"]</h1>
+
+<h2>Privacy & GDPR</h2>
+
+<p>
+    NewsFlow collects minimal personal data required to operate the service,
+    including account information (email, username) and optional subscription data.
+</p>
+
+<h3>Cookies</h3>
+<p>
+    We use cookies to improve your experience, remember preferences, and analyze
+    basic site usage. You may accept or decline cookies using the cookie banner.
+</p>
+
+<h3>Account Deletion</h3>
+<p>
+    You may request deletion of your account at any time. When deleted, your
+    account becomes inactive and cannot be used to log in. This is known as
+    “soft deletion” and complies with GDPR requirements.
+    
+</p>
+
+<h3>Data Storage</h3>
+<p>
+    Your data is stored securely and is never shared with third parties.
+    We retain data only as long as necessary for service operation.
+</p>
+
+<h3>Contact</h3>
+<p>
+    For privacy questions or data requests, contact: support@newsflow.local
+</p>
+<hr />
+
+<h3 class="text-danger">Delete Account</h3>
+
+<p>
+    If you wish to stop using NewsFlow, you may permanently delete your account.
+    Your personal information will be anonymized while historical subscription
+    and analytics data are retained for reporting purposes.
+</p>
+
+<a asp-controller="Account"
+   asp-action="DeleteAccount"
+   class="btn btn-danger">
+    Delete My Account
+</a>
+

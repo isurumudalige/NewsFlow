@@ -1,0 +1,65 @@
+﻿@model NewsFlow.Models.ContactUs
+
+@{
+    ViewData["Title"] = "ContactUs Details";
+}
+
+<div class="container py-4">
+    <a asp-action="ContactUsMessages" class="btn btn-outline-secondary mb-3">← Back</a>
+
+    <h2 class="mb-3">@Model.Title</h2>
+
+    <div class="mb-3 text-muted">
+        <div><strong>From:</strong> @Model.Name (@Model.Email)</div>
+        <div><strong>Date:</strong> @Model.CreatedAt.ToLocalTime().ToString("g")</div>
+        <div>
+            <strong>Status:</strong> <span class="badge bg-secondary">@Model.Status</span>
+            <strong class="ms-3">Category:</strong> @(Model.Category ?? "-")
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">Message</div>
+        <div class="card-body">
+            <p class="mb-0" style="white-space: pre-wrap;">@Model.Description</p>
+        </div>
+    </div>
+
+    @if (Model.Status == "Triaged")
+    {
+        <form asp-action="ApproveContact" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Draft reply (you can edit)</label>
+                <textarea name="draftReply" class="form-control" rows="6" maxlength="4000">@Model.DraftReply</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-success">Approve</button>
+        </form>
+
+        <form asp-action="RejectContact" method="post" class="mt-2">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="submit" class="btn btn-outline-danger">Reject</button>
+        </form>
+    }
+    
+    else if (!string.IsNullOrWhiteSpace(Model.DraftReply))
+    {
+        <div class="card mb-3 ">
+            <div class="card-header">Draft reply</div>
+            <div class="card-body">
+                <p class="mb-0" style="white-space: pre-wrap;">@Model.DraftReply</p>
+            </div>
+        </div>
+
+        if (Model.Status == "Approved")
+        {
+            <form asp-action="SendContactUsReply" method="post"
+                  onsubmit="return confirm('Send this reply to @Model.Email?');">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit" class="btn btn-primary">Send reply</button>
+            </form>
+        }
+    }
+</div>

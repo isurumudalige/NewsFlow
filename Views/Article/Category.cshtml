@@ -1,0 +1,258 @@
+﻿
+@model Category
+@{
+    var articles = Model.Articles
+        .Where(a => !a.IsArchived && a.Status=="Published")
+        .OrderByDescending(a => a.DateStamp);
+
+    var featured = articles.FirstOrDefault();
+    var headlines = articles.Skip(1).Take(5);
+    var remainingArticles = articles.Skip(6);
+}
+
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">@Model.Name</h2>
+
+    <div class="row">
+
+        <!-- Main Content Area -->
+        <div class="col-lg-9">
+
+            <div class="row">
+
+                <!-- Featured Article -->
+                <div class="col-md-8">
+
+                    @if (featured != null)
+                    {
+                        <div class="card border-0 shadow-sm">
+
+                            <img src="@featured.ImageUrl"
+                                 alt="@featured.Headline"
+                                 class="card-img-top"
+                                 style="height:350px; object-fit:cover;" />
+
+                            <div class="card-body">
+
+                                @if (featured.IsPremium)
+                                {
+                                    <div class="mb-2">
+
+                                        <span class="badge bg-warning text-dark px-3 py-2">
+                                            ⭐ PREMIUM ARTICLE
+                                        </span>
+
+                                    </div>
+                                }
+
+                                <h3>@featured.Headline</h3>
+
+                                <p class="text-muted">
+                                    @featured.DateStamp.ToString("MMMM dd, yyyy")
+                                </p>
+
+                                <p class="featured-summary">
+                                    @featured.ContentSummary
+                                </p>
+
+                                <a asp-controller="Article"
+                                   asp-action="Details"
+                                   asp-route-slug="@featured.Slug"
+                                   class="btn @(featured.IsPremium ? "btn-warning" : "btn-primary")">
+
+                                    @(featured.IsPremium ? "Premium Article" : "Read More")
+
+                                </a>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+
+                <!-- Headlines Column -->
+                <div class="col-md-4">
+
+                    <div class="headlines-container">
+
+                        @foreach (var article in headlines)
+                        {
+                            <div class="d-flex mb-3 pb-3 border-bottom">
+
+                                <img src="@article.ImageUrl"
+                                     alt="@article.Headline"
+                                     class="rounded me-3"
+                                     width="70"
+                                     height="70"
+                                     style="object-fit:cover;" />
+
+                                <div>
+
+                                    <a asp-controller="Article"
+                                       asp-action="Details"
+                                       asp-route-slug="@article.Slug"
+                                       class="text-decoration-none">
+
+                                        <h6 class="text-dark headline-title">
+
+                                            @article.Headline
+
+                                            @if (article.IsPremium)
+                                            {
+                                                <span class="badge bg-warning text-dark ms-1">
+                                                    <i class="bi bi-star-fill"></i>
+                                                    PREMIUM
+                                                </span>
+                                            }
+
+                                        </h6>
+
+                                    </a>
+
+                                    <small class="text-muted">
+                                        @article.DateStamp.ToString("MMM dd")
+                                    </small>
+
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Advertisement Area -->
+            <div class="card mt-4">
+                <div class="card-body text-center py-5">
+                    <h5>Advertisement Area</h5>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="col-lg-3">
+
+            
+
+            @* @await Component.InvokeAsync("Weather") *@
+
+            @* @await Component.InvokeAsync("StockPrices") *@
+
+            @* @await Component.InvokeAsync("TopCategories") *@
+
+        </div>
+    </div> <!-- End row -->
+    @if (remainingArticles.Any())
+    {
+        <hr class="my-5" />
+
+        <h3 class="mb-3">
+            More in @Model.Name
+        </h3>
+
+        <div class="more-news-container">
+
+            @foreach (var article in remainingArticles)
+            {
+                <div class="more-news-card">
+
+                    <img src="@article.ImageUrl"
+                         alt="@article.Headline"
+                         class="more-news-image" />
+
+                    <div class="p-3">
+
+                        <h6>
+
+                            @article.Headline
+
+                            @if (article.IsPremium)
+                            {
+                                <span class="badge bg-warning text-dark ms-1">
+                                    <i class="bi bi-star-fill"></i>
+                                    PREMIUM
+                                </span>
+                            }
+
+                        </h6>
+
+                        <a asp-controller="Article"
+                           asp-action="Details"
+                           asp-route-slug="@article.Slug"
+                           class="btn btn-sm btn-outline-primary">
+                            Read More
+                        </a>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div> <!-- End container -->
+
+
+<style>
+    .more-news-container {
+        display: flex;
+        gap: 15px;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        scroll-behavior: smooth;
+    }
+
+    .more-news-card {
+        min-width: 280px;
+        max-width: 280px;
+        flex-shrink: 0;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        overflow: hidden;
+        background: white;
+    }
+
+    .more-news-image {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .more-news-container::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .more-news-container::-webkit-scrollbar-thumb {
+        background: #ccc;
+        border-radius: 10px;
+    }
+
+    .headlines-container {
+        max-height: 730px;
+        overflow-y: auto;
+        padding-right: 8px;
+    }
+
+    .headline-title {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        line-height: 1.3;
+    }
+
+    .featured-summary {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+</style>

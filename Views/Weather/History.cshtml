@@ -1,0 +1,102 @@
+﻿@model List<NewsFlow.Models.WeatherForecastEntity>
+
+@{
+    ViewData["Title"] = "Weather History";
+
+    var selectedDays = Context.Request.Query["days"].ToString();
+
+    if (string.IsNullOrEmpty(selectedDays))
+    {
+        selectedDays = "7";
+    }
+}
+
+<h4 class="mt-4">Weather History - Linköping</h4>
+
+<p>Records found: @(Model?.Count ?? 0)</p>
+
+@if (Model == null || !Model.Any())
+{
+    <p>No weather history found.</p>
+}
+else
+{
+    <form method="get" id="filterForm" class="row mb-3">
+
+        <div class="col-md-3">
+            <select id="daysSelect" name="days" class="form-select">
+                <option value="7" selected="@(selectedDays == "7")">Last 7 Days</option>
+                <option value="14" selected="@(selectedDays == "14")">Last 14 Days</option>
+                <option value="21" selected="@(selectedDays == "21")">Last 21 Days</option>
+                <option value="28" selected="@(selectedDays == "28")">Last 28 Days</option>
+            </select>
+        </div>
+
+    </form>
+
+    <div class="mb-3">
+        <a asp-action="Graph"
+           asp-route-city="Linkoping"
+           asp-route-days="@selectedDays"
+           class="btn btn-primary">
+            Graph View
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Temperature °C</th>
+                    <th>Temperature °F</th>
+                    <th>Humidity</th>
+                    <th>Wind Speed</th>
+                    <th>Summary</th>
+                    <th>Icon</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Date</td>
+                        <td>@item.TemperatureC</td>
+                        <td>@item.TemperatureF</td>
+                        <td>@item.Humidity</td>
+                        <td>@item.WindSpeed</td>
+                        <td>@item.Summary</td>
+                        <td>
+                            <img src="@item.IconUrl"
+                                 alt="Weather icon"
+                                 width="50" />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<a asp-controller="Home"
+   asp-action="Index"
+   class="btn btn-secondary mt-3">
+    Back to Home
+</a>
+
+@section Scripts
+{
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const daysSelect = document.getElementById('daysSelect');
+
+            if (daysSelect) {
+                daysSelect.addEventListener('change', function () {
+                    document.getElementById('filterForm').submit();
+                });
+            }
+
+        });
+    </script>
+}

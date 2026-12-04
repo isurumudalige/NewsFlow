@@ -1,0 +1,48 @@
+﻿@model NewsFlow.Models.ViewModels.CreateArticleVM
+
+@{
+    ViewData["Title"] = "Write Article";
+}
+
+<h4 class="mt-3">Write Article</h4>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Headline" class="form-label"></label>
+        <input asp-for="Headline" class="form-control" />
+        <span asp-validation-for="Headline" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Content" class="form-label"></label>
+        <textarea asp-for="Content" class="form-control" rows="6"></textarea>
+        <span asp-validation-for="Content" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="ContentSummary" class="form-label"></label>
+        <textarea asp-for="ContentSummary" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="ContentSummary" class="text-danger"></span>
+    </div>
+
+
+    <div class="form-group mb-3">
+        <label asp-for="CategoryId" class="form-label">Category</label>
+        <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select"></select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Image" class="form-label">Upload Image</label>
+        <input asp-for="Image" type="file" class="form-control" />
+        <span asp-validation-for="Image" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Preview</button>
+</form>
+
+<a asp-controller="Writer" asp-action="Index" class="btn btn-secondary mt-3">
+    Back to Writer Panel
+</a>

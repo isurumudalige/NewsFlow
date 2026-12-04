@@ -1,0 +1,46 @@
+﻿@model List<NewsFlow.Models.WeatherForecastEntity>
+
+@{
+    ViewData["Title"] = "Weather History";
+}
+
+@* <h3 class="mt-3">7-Day Weather History @Context.Request.Query["city"]</h2> *@
+<h3 class="mt-3">Weather History Linköping</h2>
+    linköping
+
+@* <p>Records found: @Model.Count</p> *@
+
+@if (Model == null || !Model.Any())
+{
+    <p>No weather history found.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Temp °C</th>
+                <th>Humidity</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+ 
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Date.ToString("yyyy-MM-dd")</td>
+                    <td>@item.TemperatureC</td>
+                    <td>@item.Humidity</td>
+                    <td>@item.Description</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    }
+
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary mt-3">
+    Back to Home
+</a>

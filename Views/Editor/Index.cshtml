@@ -1,0 +1,61 @@
+﻿@model NewsFlow.Models.ViewModels.EditorDashboardVM
+
+
+@{
+    ViewData["Title"] = "Editor Dashboard";
+}
+
+<h4 class="mt-3 mb-3">Editor Dashboard</h4>
+
+
+
+<div class="list-group">
+
+    
+
+    <a asp-controller="Editor" asp-action="Pending" class="list-group-item list-group-item-action">
+        View Pending Articles
+    </a>
+
+    <a asp-controller="Editor" asp-action="Approved" class="list-group-item list-group-item-action">
+        View Approved Articles
+    </a>
+
+    <a asp-controller="Editor" asp-action="Rejected" class="list-group-item list-group-item-action">
+        View Rejected Articles
+    </a>
+    <a asp-controller="Editor" asp-action="EditorChoice" class="list-group-item list-group-item-action">
+        View Editor Choice Articles
+    </a>
+    <a asp-controller="Editor" asp-action="Archived" class="list-group-item list-group-item-action">
+        View Archived Articles
+    </a>
+    
+
+</div>
+
+<a asp-controller="Home" asp-action="Index" class="list-group-item list-group-item-action mt-3">
+        Back to Home Page
+    </a>
+
+@section Scripts
+{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+
+    <script>
+
+        const connection =
+            new signalR.HubConnectionBuilder()
+                .withUrl("/notificationHub")
+                .build();
+
+        connection.on("NotificationReceived", function() {
+
+            location.reload();
+
+        });
+
+        connection.start();
+
+    </script>
+}

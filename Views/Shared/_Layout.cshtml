@@ -1,0 +1,264 @@
+﻿@using NewsFlow.Data
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Identity
+
+@inject ApplicationDbContext Context
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    var categories = Context.Categories.ToList();
+
+    bool hasActiveSubscription = false;
+
+    if (User.Identity?.IsAuthenticated == true)
+    {
+        var currentUser = await UserManager.GetUserAsync(User);
+
+        if (currentUser != null)
+        {
+            hasActiveSubscription = await Context.Subscriptions
+                .AnyAsync(s =>
+                    s.UserId == currentUser.Id &&
+                    s.PaymentComplete &&
+                    s.Expires > DateTime.UtcNow);
+        }
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - NewsFlow</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/NewsFlow.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+
+</head>
+<form style="display:none">@Html.AntiForgeryToken()</form>
+<body>
+    <header>
+
+        <!-- TOP RED BAR -->
+        <div class="bg-danger text-white py-1">
+            <div class="container d-flex justify-content-between align-items-center">
+
+                <!-- LEFT: DATE -->
+                <span>@DateTime.Now.ToString("dddd, dd MMMM yyyy")
+                    @* | Today's name day: <strong>@(ViewData["NameDay"] ?? "")</strong> *@
+                    | Today's name day: @await Component.InvokeAsync("NameDay")
+                </span>
+
+                
+                <!-- RIGHT: LOGIN + SOCIAL -->
+                <div class="d-flex align-items-center gap-3">
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        @await Component.InvokeAsync("Notification")
+                    }
+
+                    <partial name="_LoginPartialTopBar" />
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- LOGO + AD BANNER -->
+        <div class="container py-3 d-flex justify-content-between align-items-center">
+
+            <div>
+                <h1 class="fw-bold m-0">
+                    <span class="text-dark">NEWS</span><span class="text-danger">365</span><span class="text-dark">FLOW</span>
+                </h1>
+            </div>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                if (hasActiveSubscription)
+                {
+                    <a asp-controller="Subscription"
+                       asp-action="MySubscription"
+                       class="btn btn-success btn-lg">
+                        My Subscription
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Subscription"
+                       asp-action="Index"
+                       class="btn btn-danger btn-lg">
+                        Subscribe
+                    </a>
+                }
+            }
+            else
+            {
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
+                   class="btn btn-danger btn-lg">
+                    Subscribe
+                </a>
+            }
+
+
+        </div>
+
+        <!-- NAVIGATION BAR -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+            <div class="container">
+
+                <a class="navbar-brand"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    Home
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                        @foreach (var category in categories)
+                        {
+                            <li class="nav-item">
+
+                                <a class="nav-link"
+                                   asp-controller="Article"
+                                   asp-action="Category"
+                                   asp-route-id="@category.Id">
+
+                                    @category.Name
+
+                                </a>
+
+                            </li>
+                        }
+
+                       
+
+
+                        @if (User.IsInRole("Writer"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Writer"
+                                   asp-action="Index">
+                                    Writer Panel
+                                </a>
+                            </li>
+                        }
+
+
+                        @if (User.IsInRole("Editor"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Editor"
+                                   asp-action="Index">
+                                    Editor Panel
+                                </a>
+                            </li>
+                        }
+
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Admin"
+                                   asp-action="Dashboard">
+                                    Admin Panel
+                                </a>
+                            </li>
+                        }
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Faq" asp-action="Index">FAQ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="ContactUs" asp-action="Index">ContactUs</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="NewsFinder" asp-action="Index">NewsFinder</a>
+                        </li>
+
+                        
+
+                    </ul>
+                    <form class="d-flex ms-auto" role="search" asp-controller="Search" asp-action="Index" method="get">
+                        <input class="form-control form-control-sm me-2"
+                               type="search"
+                               name="q"
+                               placeholder="Search news..."
+                               aria-label="Search"
+                               minlength="2"
+                               required />
+                        <button class="btn btn-outline-light btn-sm" type="submit">Search</button>
+                    </form>
+                </div>
+                </div>
+            
+        </nav>
+
+    </header>
+
+
+    @await Component.InvokeAsync("EditorsChoice")
+
+
+    <div class="container" >
+        <div class="row">
+            <div class="col-md-10">
+                @RenderBody()
+            </div>
+            <div class="col-md-2 " style="margin-top: 90px;">
+                @await Component.InvokeAsync("Sidebar")
+            </div>
+        </div>
+    </div>
+
+
+    
+
+    <partial name="_Footer" />
+    <!-- Cookie Banner -->
+    <div id="cookie-banner" class="cookie-banner d-none">
+        <p>We use cookies to improve your experience and analyze site usage.</p>
+
+        <button id="acceptCookies" class="btn btn-success btn-sm">Accept</button>
+        <button id="declineCookies" class="btn btn-secondary btn-sm">Decline</button>
+        <a asp-controller="Home" asp-action="Privacy" class="ms-2 text-info">
+            Learn more
+        </a>
+    </div>
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    
+
+</body>
+</html>  
+
+
+
+
+
+
+ 

@@ -1,0 +1,58 @@
+﻿@model ContactUsViewModel
+
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+
+            <h2 class="mb-2">Contact Us</h2>
+            <p class="text-muted mb-4">
+                Questions about your subscription, payment, or account? Send us a message and we'll reply by email.
+            </p>
+
+            @if (TempData["ContactSent"] != null)
+            {
+                <div class="alert alert-success">Thanks, your message has been sent.</div>
+            }
+
+            <form asp-action="Index" method="post">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Name" class="form-label"></label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label"></label>
+                    <select asp-for="Title" class="form-select">
+                        <option value="">Choose a topic</option>
+                        <option>Subscription or payment</option>
+                        <option>Technical problem</option>
+                        <option>My account</option>
+                        <option>Something else</option>
+                    </select>
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label"></label>
+                    <textarea asp-for="Description" class="form-control" rows="5" maxlength="2000"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Send message</button>
+            </form>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,91 @@
+﻿@model FrontPageViewModel
+
+<div class=" my-4 p-3">
+    <h3 class="fw-bold text-warning mb-3">MOST POPULAR</h3>
+
+    @if (Model.MostPopularNews != null && Model.MostPopularNews.Any())
+    {
+        var featured = Model.MostPopularNews.First();
+        var restItems = Model.MostPopularNews.Skip(1).Take(3);
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="border rounded p-2 d-flex flex-column" style="height:350px; width:100%;">
+                    <div class="position-relative">
+
+                        <img src="@featured.ImageUrl"
+                             style="height:200px;object-fit:cover;width:100%;"
+                             class="rounded mb-2"
+                             alt="@featured.Headline" />
+
+                        @if (featured.IsPremium)
+                        {
+                            <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2">
+                                ⭐ PREMIUM
+                            </span>
+                        }
+                        
+                    </div>
+
+                    
+                    <a asp-controller="Article"
+                       asp-action="Details"
+                       asp-route-slug="@featured.Slug"
+                       asp-route-id="@featured.Id"
+                       class="fw-bold text-dark text-decoration-none line-clamp-2">
+
+                        <h5 class="mb-1 line-clamp-2">
+                            @featured.Headline
+                        </h5>
+
+                        
+                    
+                    </a>
+                    <p class="text-muted small mb-2" style="overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;">
+                        @featured.ContentSummary
+                    </p>
+                    <a asp-controller="Article" asp-action="Details" asp-route-slug="@featured.Slug" asp-route-id="@featured.Id" class=" fw-bold text-dark text-decoration-none line-clamp-2">
+                        Read More →
+                    </a>
+                </div>
+
+            
+
+                @foreach (var item in restItems)
+                {
+                    <div class="d-flex align-items-start border-bottom py-2">
+                        <img src="@item.ImageUrl"
+                             style="width:100px;height:70px;object-fit:cover;"
+                             class="rounded me-3"
+                             alt="@item.Headline" />
+
+                        <div>
+                            <a asp-controller="Article"
+                               asp-action="Details"
+                               asp-route-slug="@item.Slug"
+                               asp-route-id="@item.Id"
+                               class="fw-bold text-dark text-decoration-none line-clamp-2">
+
+                                @item.Headline
+
+                                @if (item.IsPremium)
+                                {
+                                    <span class="badge bg-warning text-dark ms-1">
+                                        <i class="bi bi-star-fill"></i>
+                                        PREMIUM
+                                    </span>
+                                }
+
+                            </a>
+                            <a asp-controller="Article" asp-action="Details" asp-route-slug="@featured.Slug" asp-route-id="@featured.Id" class=" fw-normal text-dark text-decoration-none line-clamp-2">
+                        Read More →
+                        </a>
+                           
+                            <p class="text-muted small mb-0">@item.DateStamp.ToString("dd MMM yyyy")</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

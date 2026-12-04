@@ -1,0 +1,60 @@
+﻿@model List<NewsFlow.Models.DTOs.NewsArticleDto>
+
+@{
+    ViewData["Title"] = "News Results";
+}
+
+<div class="container mt-4">
+
+    <h4 class="mt-3">News Search Results</h2>
+
+    <hr />
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning">
+            No articles found.
+        </div>
+    }
+
+    @foreach (var article in Model)
+    {
+        <div class="card mb-3 shadow-sm">
+
+            <div class="card-body">
+
+                <h4>@article.Title</h4>
+
+                <p>
+                    @article.Description
+                </p>
+
+                <div class="text-muted mb-2">
+
+                    Source:
+                    <strong>@article.Source</strong>
+
+                    @if (article.PublishedAt.HasValue)
+                    {
+                        <span>
+                            |
+                            @article.PublishedAt.Value.ToString("yyyy-MM-dd")
+                        </span>
+                    }
+
+                </div>
+
+                <a href="@article.Url" target="_blank" class="btn btn-primary">
+                    Read Article
+                </a>
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+<a asp-controller="NewsFinder" asp-action="Index" class="btn btn-secondary mt-3">
+    Back to News Finder
+</a>

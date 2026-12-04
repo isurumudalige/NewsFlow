@@ -1,0 +1,25 @@
+﻿@model List<NewsFlow.Models.Article>
+
+<div class="news-ticker-wrapper">
+    <span class="ticker-label">Editor'sChoice</span>
+    <div class="news-ticker">
+        <div class="ticker-track">
+            @foreach (var item in Model)
+            {
+                <a asp-controller="Article" asp-action="Details" asp-route-slug="@item.Slug" asp-route-id="@item.Id" class="ticker-item">
+                    <img src="@item.ImageUrl" class="ticker-thumb" alt="@item.Headline" />
+                    @item.Headline
+                </a>
+                <span class="ticker-separator">•</span>
+            }
+            @foreach (var item in Model)
+            {
+                <a asp-controller="Article" asp-action="Details" asp-route-slug="@item.Slug" asp-route-id="@item.Id" class="ticker-item">
+                    <img src="@item.ImageUrl" class="ticker-thumb" alt="@item.Headline" />
+                    @item.Headline
+                </a>
+                <span class="ticker-separator">•</span>
+            }
+        </div>
+    </div>
+</div>

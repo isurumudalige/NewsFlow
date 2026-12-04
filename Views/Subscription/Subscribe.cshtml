@@ -1,0 +1,33 @@
+﻿@model SubscriptionType
+
+<div class="container">
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <h2>@Model.TypeName</h2>
+
+            <p>@Model.Description</p>
+
+            <h3>@Model.Price SEK</h3>
+
+            <form asp-action="ConfirmSubscription"
+                  method="post">
+
+                <input type="hidden"
+                       name="subscriptionTypeId"
+                       value="@Model.Id" />
+
+                <button type="submit"
+                        class="btn btn-danger">
+                    Confirm Subscription
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

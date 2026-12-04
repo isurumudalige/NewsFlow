@@ -1,0 +1,43 @@
+﻿@model NewsFlow.Controllers.SearchViewModel
+@{
+    ViewData["Title"] = "Search";
+}
+
+<div class="container my-4">
+    <h2>Search results</h2>
+
+    @if (Model.Query.Length < 2)
+    {
+        <p class="text-muted">Please type at least 2 letters to search.</p>
+    }
+    else if (!Model.Results.Any())
+    {
+        <p>No articles found for "<strong>@Model.Query</strong>".</p>
+    }
+    else
+    {
+        <p class="text-muted">@Model.Results.Count result(s) for "<strong>@Model.Query</strong>"</p>
+
+        @foreach (var a in Model.Results)
+        {
+            <div class="mb-4">
+                <h5 class="mb-1">
+                    <a href="/article/@Uri.EscapeDataString(a.Slug)?id=@a.Id">@a.Headline</a>
+                </h5>
+                <small class="text-muted">@a.DateStamp.ToString("dd MMMM yyyy")</small>
+                <p class="mb-0">@a.ContentSummary</p>
+            </div>
+        }
+    }
+    @if (Model.ArchivedHidden)
+    {
+        <div class="alert alert-light mt-4">
+            <p class="mb-2">
+                We found it, but it’s locked in the archive. Unlock it with Premium.
+            </p>
+            <a asp-controller="Subscription" asp-action="Index" class="btn btn-dark">
+                Unlock the archive
+            </a>
+        </div>
+    }
+</div>

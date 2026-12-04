@@ -1,0 +1,303 @@
+﻿@model NewsFlow.Models.Article
+
+@{
+    ViewData["Title"] = Model.Headline;
+}
+
+
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+            <!-- Article Header -->
+            @if (Model.IsPremium)
+            {
+                <div class="mb-3">
+
+                    <span class="badge bg-warning text-dark px-3 py-2">
+                        ⭐ PREMIUM ARTICLE
+                    </span>
+
+                </div>
+            }
+
+            <div class="d-flex gap-3 text-muted mb-4">
+                <span>
+                    <i class="bi bi-calendar"></i>
+                    @Model.DateStamp.ToString("MMMM dd, yyyy")
+                </span>
+
+                <span>
+                    <i class="bi bi-eye"></i>
+                    @Model.Views Views
+                </span>
+
+                <button class="like-btn" data-id="@Model.Id" style="background: none; border: none; cursor: pointer; padding: 0;">
+                    <i class="bi bi-heart"></i>
+
+                    <span class="like-count">@Model.Likes</span> Likes
+                </button>
+            </div>
+
+            <!-- Featured Image -->
+            @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl"
+                     alt="@Model.Headline"
+                     class="img-fluid rounded shadow-sm w-100 mb-4"
+                     style="max-height:500px; object-fit:cover;" />
+            }
+
+            <!-- Summary -->
+            @if (!string.IsNullOrWhiteSpace(Model.ContentSummary))
+            {
+                <div class="summary-box mb-4">
+                    <h5 class="fw-bold text-primary mb-3">
+                        Quick Summary
+                    </h5>
+
+                    <p class="mb-0">
+                        @Model.ContentSummary
+                    </p>
+                </div>
+            }
+
+            <!-- Listen -->
+            <div class="d-flex align-items-center gap-3">
+
+                <audio id="player" controls></audio>
+
+
+                <button id="listenBtn"
+                        class="btn btn-primary"
+                        onclick="playArticle(@Model.Id)">
+                    🔊 Listen to Article
+                </button>
+
+            </div>
+
+            <!-- AI Summery -->
+            <button id="summarizeBtn" class="btn btn-primary mt-3">
+                ✨ Summarize
+            </button>
+            <div id="summaryResult"></div>
+
+
+            <!-- Full Content -->
+            <div class="article-body shadow-sm p-4">
+
+                <h3 class="mb-4">Full Article</h3>
+
+                @if (!Model.IsPremium && ViewBag.HasSubscription == true)
+                {
+                    <div class="article-content">
+                        @Html.Raw(Model.Content)
+                    </div>
+                }
+                else if (Model.IsPremium && ViewBag.HasPremiumAccess == true)
+                {
+                    <div class="article-content">
+                        @Html.Raw(Model.Content)
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5">
+
+                        <div class="mb-4">
+                            <i class="bi bi-lock-fill text-warning"
+                               style="font-size:4rem;"></i>
+                        </div>
+
+                        @if (Model.IsPremium)
+                        {
+                            <h3 class="fw-bold mb-3">
+                                Premium Article
+                            </h3>
+
+                            <p class="text-muted mb-4">
+                                This article requires a Premium subscription.
+                            </p>
+                        }
+                        else
+                        {
+                            <h3 class="fw-bold mb-3">
+                                Subscriber Exclusive
+                            </h3>
+
+                            <p class="text-muted mb-4">
+                                This article requires an active subscription.
+                            </p>
+                        }
+
+                        @if (!User.Identity!.IsAuthenticated)
+                        {
+                            <a asp-area="Identity"
+                               asp-page="/Account/Login"
+                               class="btn btn-primary btn-lg">
+                                Login to Continue
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Subscription"
+                               asp-action="Index"
+                               class="btn btn-danger btn-lg">
+                                View Subscription Plans
+                            </a>
+                        }
+
+                    </div>
+                }
+
+            </div>
+            <!-- Comments -->
+            <div class="mt-4 shadow-sm p-4">
+                <h4 class="mb-3">Comments (@Model.Comments.Count)</h4>
+                @if (User.Identity!.IsAuthenticated)
+                {
+                    <form asp-controller="Article" asp-action="AddComment" method="post" class="mb-4">
+                        <input type="hidden" name="articleId" value="@Model.Id" />
+                        <textarea name="text" class="form-control mb-2" rows="3"
+                                  maxlength="1000" placeholder="Write a comment..." required></textarea>
+                        <button type="submit" class="btn btn-primary">Post comment</button>
+                    </form>
+                }
+                else
+                {
+                    <p class="text-muted">
+                        <a asp-area="Identity" asp-page="/Account/Login">Log in</a> to write a comment.
+                    </p>
+                }
+                @foreach (var c in Model.Comments.OrderByDescending(c => c.CreatedAt))
+                {
+                    <div class="border-bottom mb-2 pb-2">
+                       <strong>@(string.IsNullOrWhiteSpace(c.User.FirstName) ? c.User.UserName : c.User.FirstName)</strong>
+                        <small class="text-muted">@c.CreatedAt.ToLocalTime().ToString("g")</small>
+                        <p class="mb-1">@c.Text</p>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <form asp-controller="Article" asp-action="DeleteComment" method="post"
+                                  class="d-inline"
+                                  onsubmit="return confirm('Delete this comment?');">
+                                <input type="hidden" name="commentId" value="@c.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        }
+                    </div>
+                }
+
+           
+            </div>
+
+            <!-- Back Button -->
+            <div class="mt-4">
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary"
+                   onclick="return stopAudioAndNavigate(this);">
+                    ← Back to News
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+
+    function playArticle(articleId) {
+
+        const player = document.getElementById("player");
+
+        player.pause();
+        player.currentTime = 0;
+
+        player.src = `/Article/ReadArticle/${articleId}`;
+
+        player.load();
+
+        player.play()
+            .catch(err => console.log(err));
+    }
+
+
+
+
+    function stopAudio() {
+
+        const player = document.getElementById("player");
+
+        if (player) {
+        player.pause();
+        player.currentTime = 0;
+        player.removeAttribute("src");
+        player.load();
+        }
+    }
+
+
+    function stopAudioAndNavigate(link) {
+
+        const player = document.getElementById("player");
+
+        if (player) {
+            player.pause();
+            player.currentTime = 0;
+            player.src = "";
+            player.load();
+        }
+
+        setTimeout(() => {
+            window.location.href = link.href;
+        }, 200);
+
+        return false;
+    }
+
+
+
+
+// AI summerize article
+
+document.getElementById("summarizeBtn")
+    .addEventListener("click", async function () {
+
+        document.getElementById("summaryResult").innerHTML =
+            "<div class='spinner-border text-primary'></div> Generating summary...";
+
+        const response = await fetch(
+            '/Article/Summarize?id=@Model.Id',
+            {
+                method: 'POST'
+            });
+
+        const data = await response.json();
+
+        let html =
+            "<div class='alert alert-info mt-3'>" +
+            "<h5>AI Summary</h5>" +
+            "<p>" + data.summary + "</p>" +
+            "<h6>Key Points</h6>" +
+            "<ul>";
+
+        data.bullets.forEach(function (item) {
+            html += "<li>" + item + "</li>";
+        });
+
+        html += "</ul></div>";
+
+        document.getElementById("summaryResult").innerHTML = html;
+
+        document.getElementById("summarizeBtn").innerText =
+            "✅ Summary Generated";
+    });
+
+
+
+</script>

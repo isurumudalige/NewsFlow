@@ -1,0 +1,90 @@
+﻿@model IEnumerable<NewsFlow.Models.Article>
+
+@{
+    ViewData["Title"] = "My Articles";
+}
+
+<h4 class="mt-3">My Articles</h4>
+
+@if (!Model.Any())
+{
+    <p>You have not written any articles yet.</p>
+}
+else
+{
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Headline</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Rejected Reason</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var article in Model)
+            {
+                <tr>
+                    <td>@article.Headline</td>
+
+                    <td>
+                        @if (article.Status == "Draft")
+                        {
+                            <span class="badge bg-secondary">Draft</span>
+                        }
+                        else if (article.Status == "PendingReview")
+                        {
+                            <span class="badge bg-warning text-dark">Pending Review</span>
+                        }
+                        else if (article.Status == "Published")
+                        {
+                            <span class="badge bg-primary">Published</span>
+                        }
+                        else if (article.Status == "Rejected")
+                        {
+                            <span class="badge bg-danger">Rejected</span>
+                        }
+                    </td>
+
+                    <td>@article.DateStamp.ToString("yyyy-MM-dd HH:mm")</td>
+
+                    <td>
+                        @if (article.Status == "Rejected")
+                        {
+                            @article.RejectedReason
+                        }
+                        else
+                        {
+                            <span class="text-muted">—</span>
+                        }
+                    </td>
+
+                    <td>
+                        @* Writer can edit ONLY non-published articles *@
+                        @if (article.Status != "Published")
+                        {
+                            <a asp-controller="Writer"
+                               asp-action="Edit"
+                               asp-route-id="@article.Id"
+                               class="btn btn-sm btn-primary">
+                                Edit
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">No edits allowed</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+}
+
+
+<a asp-controller="Writer" asp-action="Index" class="btn btn-secondary mt-3">
+    Back to Writer Panel
+</a>

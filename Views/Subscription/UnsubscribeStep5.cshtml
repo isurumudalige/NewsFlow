@@ -1,0 +1,54 @@
+﻿@{
+    ViewData["Title"] = "Breaking News";
+}
+
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+
+            <div class="card newsflow-escape-card shadow-lg border-0">
+
+                <div class="card-body p-4">
+
+                    <!-- PAGE CONTENT HERE -->
+                    <div class="alert alert-secondary text-center">
+                        Step 5 of 7
+                    </div>
+                    <h1>📰 BREAKING NEWS</h1>
+
+                    <div class="alert alert-warning">
+
+                        Local subscriber attempts
+                        <a asp-action="UnsubscribeFinal"
+                           class="text-dark text-decoration-none">
+                            escape
+                        </a>
+                        from NewsFlow.
+
+                        <hr>
+
+                        Sources indicate the decision
+                        was made after careful thought.
+
+                        <hr>
+
+                        Editors are disappointed.
+
+                    </div>
+
+                    
+                    <a asp-action="UnsubscribeStep6"
+                       class="btn btn-danger">
+                        Continue
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Email confirmation";
+}
+
+<div class="container text-center my-5">
+    @if (ViewBag.Success == true)
+    {
+        <h1 class="text-success">@ViewBag.Message</h1>
+        <p>You are now subscribed to NewsFlow.</p>
+    }
+    else
+    {
+        <h1 class="text-danger">@ViewBag.Message</h1>
+        <p>Please try subscribing again to get a new link.</p>
+    }
+
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-3">Back to home</a>
+</div>

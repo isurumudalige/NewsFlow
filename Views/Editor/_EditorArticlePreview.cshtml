@@ -1,0 +1,120 @@
+﻿@* @model NewsFlow.Models.Article
+
+<div class="card shadow-sm p-4">
+
+    <h4>Edit Article</h4>
+
+    <form asp-action="Approve" method="post" enctype="multipart/form-data">
+
+        <input type="hidden" asp-for="Id" />
+
+        <!-- Headline -->
+        <div class="mb-3">
+            <label asp-for="Headline" class="form-label">Headline</label>
+            <input asp-for="Headline" class="form-control" />
+        </div>
+
+        <!-- Summary -->
+        <div class="mb-3">
+            <label asp-for="ContentSummary" class="form-label">Summary</label>
+            <textarea asp-for="ContentSummary" class="form-control" rows="3"></textarea>
+        </div>
+
+        <!-- Content -->
+        <div class="mb-3">
+            <label asp-for="Content" class="form-label">Content</label>
+            <textarea asp-for="Content" class="form-control" rows="8"></textarea>
+        </div>
+
+        <!-- Slug (read-only) -->
+        <div class="mb-3">
+            <label class="form-label">Slug</label>
+            <input class="form-control" value="@Model.Slug" readonly />
+        </div>
+
+        <!-- Category -->
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            <select asp-for="CategoryId" class="form-select"
+                    asp-items="@(new SelectList(ViewBag.Categories, "Id", "Name", Model.CategoryId))">
+            </select>
+        </div>
+
+        <!-- Image -->
+        <div class="mb-3">
+            <strong>Current Image:</strong><br />
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" class="img-fluid rounded mb-2" style="max-height:300px;" />
+            }
+
+            <label class="form-label mt-2">Upload New Image (optional)</label>
+            <input type="file" name="Image" class="form-control" />
+        </div>
+
+        <!-- Editor's Choice -->
+        <div class="form-check mb-3 mt-3">
+            <input class="form-check-input" asp-for="IsEditorsChoice" type="checkbox" />
+            <label class="form-check-label" asp-for="IsEditorsChoice">
+                Mark as Editor's Choice
+            </label>
+        </div>
+
+        <button type="submit" class="btn btn-success mt-3">
+            Save & Publish
+        </button>
+
+    </form>
+
+</div> *@
+
+
+@model NewsFlow.Models.Article
+
+<div class="card shadow-sm p-4">
+
+    <h4>Edit Article</h4>
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="Headline" class="form-label">Headline</label>
+        <input asp-for="Headline" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ContentSummary" class="form-label">Summary</label>
+        <textarea asp-for="ContentSummary" class="form-control" rows="3"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Content" class="form-label">Content</label>
+        <textarea asp-for="Content" class="form-control" rows="8"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Slug</label>
+        <input class="form-control" value="@Model.Slug" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Category</label>
+        <select asp-for="CategoryId" class="form-select"
+                asp-items="@(new SelectList(ViewBag.Categories, "Id", "Name", Model.CategoryId))">
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <strong>Current Image:</strong><br />
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" class="img-fluid rounded mb-2" style="max-height:300px;" />
+        }
+
+        <label class="form-label mt-2">Upload New Image (optional)</label>
+        <input type="file" name="Image" class="form-control" />
+    </div>
+
+</div>
+
+
